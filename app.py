@@ -5,9 +5,10 @@ from google import genai
 st.set_page_config(page_title="Mera AI Chatbot", page_icon="🤖")
 st.title("🤖 Mera AI Chatbot")
 
-# Streamlit Secrets se API key load karein (Security ke liye)
-api_key = st.secrets["GEMINI_API_KEY"]
-client = genai.Client(api_key=api_key)
+# Streamlit Secrets se API key load karein (Security ke liye
+if "client" not in st.session_state:
+    api_key = st.secrets["GEMINI_API_KEY"]
+    st.session_state.client = genai.Client(api_key=api_key)
 
 # Chat session aur message history ko memory mein save rakhein
 if "chat" not in st.session_state:
@@ -34,6 +35,7 @@ if prompt := st.chat_input("Apna sawal yahan likhein..."):
         st.markdown(response.text)
    
     st.session_state.messages.append({"role": "assistant", "content": response.text})
+
 
 
 

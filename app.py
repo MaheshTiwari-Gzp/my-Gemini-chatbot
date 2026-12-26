@@ -7,8 +7,7 @@ st.title("🤖 Mera AI Chatbot")
 
 # Streamlit Secrets se API key load karein (Security ke liye
 if "client" not in st.session_state:
-    api_key = st.secrets["GEMINI_API_KEY"]
-    st.session_state.client = genai.Client(api_key=api_key)
+    st.session_state.client = genai.Client(api_key = st.secrets["GEMINI_API_KEY"])
 
 # Chat session aur message history ko memory mein save rakhein
 if "chat" not in st.session_state:

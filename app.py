@@ -11,7 +11,7 @@ if "client" not in st.session_state:
 
 # Chat session aur message history ko memory mein save rakhein
 if "chat" not in st.session_state:
-    st.session_state.chat = client.chats.create(model="gemini-2.5-flash")
+    st.session_state.chat = st.session_state.client.chats.create(model="gemini-2.5-flash")
 
 if "messages" not in st.session_state:
     st.session_state.messages = []

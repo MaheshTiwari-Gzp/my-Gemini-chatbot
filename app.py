@@ -2,7 +2,7 @@ import streamlit as st
 from google import genai
 
 # Page title aur icon
-st.set_page_config(page_title="Mahesh"s Study Chatbot", page_icon="🤖")
+st.set_page_config(page_title="Mahesh's Study Chatbot", page_icon="🤖")
 st.title("🤖 Mahesh's Study Chatbot")
 
 # Streamlit Secrets se API key load karein (Security ke liye
